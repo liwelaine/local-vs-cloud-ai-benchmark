@@ -1,5 +1,10 @@
 # Local vs. Cloud AI Benchmark Evaluation
 
+> Archived before the strict claim-and-removal scoring correction. For current
+> audited local results, see [`evaluation_report.md`](evaluation_report.md);
+> for the measured provider comparison, see
+> [`phase2_comparison.md`](phase2_comparison.md).
+
 Generated: 2026-12-07T20:19:35.766219+00:00
 
 ## Executive summary

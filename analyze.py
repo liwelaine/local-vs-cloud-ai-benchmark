@@ -238,35 +238,70 @@ def main():
 
     labels = ["{} ({})".format(row["model"], row["provider"]) for row in summary]
     if summary:
-        fig, ax = plt.subplots(figsize=(9, 5))
+        fig, (mean_ax, local_ax) = plt.subplots(1, 2, figsize=(13, 5))
         positions = list(range(len(labels)))
-        width = 0.38
-        ax.bar(
-            [position - width / 2 for position in positions],
-            [row["warm_latency_ms"] or 0 for row in summary],
-            width=width,
-            label="Warm mean",
+        mean_values = [row["mean_latency_ms"] for row in summary]
+        mean_ax.bar(
+            [position for position, value in zip(positions, mean_values)
+             if value is not None],
+            [value for value in mean_values if value is not None],
+            color="#3268D8",
         )
-        ax.bar(
-            [position + width / 2 for position in positions],
-            [row["cold_start_latency_ms"] or 0 for row in summary],
-            width=width,
-            label="Cold-start mean",
-        )
-        ax.set_xticks(positions)
-        ax.set_xticklabels(labels, rotation=15, ha="right")
-        ax.set_ylabel("End-to-end latency (ms)")
-        ax.set_title("Cold-start and warm inference latency are shown separately")
-        ax.legend()
+        for position, value in zip(positions, mean_values):
+            if value is None:
+                mean_ax.text(position, 0, "n/a", ha="center", va="bottom")
+        mean_ax.set_xticks(positions)
+        mean_ax.set_xticklabels(labels, rotation=15, ha="right")
+        mean_ax.set_ylabel("Mean client-observed latency (ms)")
+        mean_ax.set_title("Mean request latency")
+
+        local_rows = [
+            row for row in summary
+            if row["provider"] == "ollama"
+            and row["cold_start_latency_ms"] is not None
+            and row["warm_latency_ms"] is not None
+        ]
+        if local_rows:
+            local_positions = list(range(len(local_rows)))
+            width = 0.38
+            local_labels = [
+                "{} ({})".format(row["model"], row["provider"])
+                for row in local_rows
+            ]
+            local_ax.bar(
+                [position - width / 2 for position in local_positions],
+                [row["warm_latency_ms"] for row in local_rows],
+                width=width,
+                label="Warm mean",
+                color="#18794E",
+            )
+            local_ax.bar(
+                [position + width / 2 for position in local_positions],
+                [row["cold_start_latency_ms"] for row in local_rows],
+                width=width,
+                label="Cold-start mean",
+                color="#A85C00",
+            )
+            local_ax.set_xticks(local_positions)
+            local_ax.set_xticklabels(local_labels, rotation=15, ha="right")
+            local_ax.legend()
+        else:
+            local_ax.text(
+                0.5, 0.5, "Cold/warm split not measured",
+                ha="center", va="center", transform=local_ax.transAxes,
+            )
+            local_ax.set_xticks([])
+        local_ax.set_ylabel("Mean request latency (ms)")
+        local_ax.set_title("Local cold vs. warm")
         fig.tight_layout()
         fig.savefig(charts_dir / "latency.png", dpi=160)
         plt.close(fig)
 
         fig, ax = plt.subplots(figsize=(9, 5))
         metrics = [
-            ("pii_precision", "PII detection precision"),
-            ("pii_recall", "PII detection recall"),
-            ("pii_redaction_completion_rate", "PII removed"),
+            ("pii_precision", "PII claim-and-removal precision"),
+            ("pii_recall", "PII claim-and-removal recall"),
+            ("pii_redaction_completion_rate", "PII values removed"),
             ("business_preservation_rate", "Business preservation"),
             ("task_success_rate", "Task success"),
         ]
@@ -327,7 +362,7 @@ def main():
     else:
         best_success = max(summary, key=lambda row: row["task_success_rate"] or 0)
         report_lines.append(
-            "- Best observed task success rate: **{} / {}**, {:.1%} "
+            "- Highest observed task success rate: **{} / {}**, {:.1%} "
             "({} successful of {} attempts).".format(
                 best_success["model"], best_success["provider"],
                 best_success["task_success_rate"], best_success["successful_tasks"],
@@ -348,10 +383,45 @@ def main():
                 best_success["human_review_rows"],
             )
         )
+        by_provider = {row["provider"]: row for row in summary}
+        if "openai" in by_provider:
+            cloud = by_provider["openai"]
+            input_rate = env_float("OPENAI_INPUT_USD_PER_1M_TOKENS", 0.15)
+            output_rate = env_float("OPENAI_OUTPUT_USD_PER_1M_TOKENS", 0.60)
+            report_lines.append(
+                "- Phase 2 cloud run completed: {} OpenAI attempts, {} failed "
+                "requests. Token usage was {:,} input and {:,} output tokens; "
+                "estimated API usage cost was ${:.6f} total at configured rates "
+                "${:.2f}/${:.2f} per million input/output tokens.".format(
+                    cloud["attempts"], cloud["failed_requests"],
+                    cloud["total_input_tokens"], cloud["total_output_tokens"],
+                    cloud["estimated_api_cost_total_usd"],
+                    input_rate, output_rate,
+                )
+            )
+        if "ollama" in by_provider and "openai" in by_provider:
+            local = by_provider["ollama"]
+            cloud = by_provider["openai"]
+            report_lines.append(
+                "- Observed comparison ({} attempts per provider): task success "
+                "{:.1%} cloud vs. {:.1%} local; PII redaction completion "
+                "{:.1%} vs. {:.1%}; business information preservation "
+                "{:.1%} vs. {:.1%}; mean client-observed latency {:.1f} ms "
+                "vs. {:.1f} ms. This small synthetic sample is descriptive, "
+                "not a statistically powered or universal ranking.".format(
+                    min(local["attempts"], cloud["attempts"]),
+                    cloud["task_success_rate"], local["task_success_rate"],
+                    cloud["pii_redaction_completion_rate"],
+                    local["pii_redaction_completion_rate"],
+                    cloud["business_preservation_rate"],
+                    local["business_preservation_rate"],
+                    cloud["mean_latency_ms"], local["mean_latency_ms"],
+                )
+            )
         if not any(row["provider"] == "openai" for row in summary):
             report_lines.append(
-                "- No OpenAI rows are present: cloud benchmarking is pending "
-                "credentials; no cloud results are estimated or fabricated."
+                "- This report contains no OpenAI rows and makes no cloud "
+                "comparison; consult the README for any separate cloud run."
             )
         if all(row["task_success_rate"] == 0 for row in summary):
             report_lines.append(
@@ -393,13 +463,13 @@ def main():
         "",
         "## Case-level failure review",
         "",
-        "| Case | Successful attempts | Human-review attempts | Observed reason(s) |",
-        "|---|---:|---:|---|",
+        "| Provider / model | Case | Successful attempts | Human-review attempts | Observed reason(s) |",
+        "|---|---|---:|---:|---|",
     ]
     case_groups = defaultdict(list)
     for row in rows:
-        case_groups[row["case_id"]].append(row)
-    for case_id, items in sorted(case_groups.items()):
+        case_groups[(row["provider"], row["model"], row["case_id"])].append(row)
+    for (provider, model, case_id), items in sorted(case_groups.items()):
         success_count = sum(item.get("task_success") == "True" for item in items)
         review_count = sum(
             item.get("human_review_required") == "True" for item in items
@@ -413,7 +483,9 @@ def main():
         ):
             reasons.append("ground-truth PII remains")
         if sum(int(number(item, "pii_false_positive") or 0) for item in items):
-            reasons.append("unsupported redaction claim")
+            reasons.append("unsupported, partial, duplicate, or unredacted claim")
+        if sum(int(number(item, "pii_false_negative") or 0) for item in items):
+            reasons.append("missed or incompletely supported PII claim")
         if any(
             number(item, "business_preservation_rate") is not None
             and number(item, "business_preservation_rate") < 1
@@ -425,9 +497,9 @@ def main():
         if any(item.get("error") for item in items):
             reasons.append("request error")
         report_lines.append(
-            "| {} | {}/{} | {}/{} | {} |".format(
-                case_id, success_count, len(items), review_count, len(items),
-                ", ".join(reasons) or "review flag",
+            "| {}/{} | {} | {}/{} | {}/{} | {} |".format(
+                provider, model, case_id, success_count, len(items),
+                review_count, len(items), ", ".join(reasons) or "review flag",
             )
         )
     chart_paths = {
@@ -476,14 +548,16 @@ def main():
         "in the README. No stochastic sampling is requested, but hosted model "
         "versions and serving behavior can still change.",
         "",
-        "PII detection precision and recall use one-to-one matches between model "
-        "`redactions` claims and ground-truth entities; an unmatched claim is "
-        "a false positive, and an unclaimed entity is a false negative. Common "
-        "category aliases are normalized. Detection precision/recall are "
-        "micro-averaged from pooled entity counts. Redaction-completion rate "
-        "separately counts how many ground-truth values are actually absent "
-        "from `redacted_text`, so correct detection does not mask an incomplete "
-        "redaction. "
+        "PII precision and recall use one-to-one exact normalized matches between "
+        "model `redactions` claims and ground-truth entities, and a match counts "
+        "as a true positive only when that complete ground-truth value is absent "
+        "from `redacted_text`. Partial/substring, duplicate, wrong-category, "
+        "unsupported, or still-leaking claims are false positives; each expected "
+        "entity without a correctly claimed-and-removed match is a false negative. "
+        "Common category aliases, case, and whitespace are normalized. Precision "
+        "and recall are micro-averaged from pooled entity counts. Redaction-"
+        "completion rate separately counts actual ground-truth values absent from "
+        "`redacted_text`, even when the model omitted a claim. "
         "Business-preservation rate is the fraction of critical exact-value "
         "markers still present in `redacted_text`, pooled across attempts. "
         "Task success requires valid JSON, complete PII detection and removal, "
@@ -544,15 +618,45 @@ def main():
     report_lines += [
         "",
         "Local latency and throughput are measured on this host; cloud latency "
-        "includes client-observed request time and network/queue effects. The "
-        "first repetition for each ticket is preceded by an unload and marked "
-        "cold; the other two repetitions are warm. Tokenization differs by "
-        "provider, so token counts and "
+        "is client-observed request time and includes network/queue effects. "
+        "Cloud cold/warm separation is not measured. The first local repetition "
+        "for each ticket is preceded by an unload and marked cold; the other two "
+        "repetitions are warm. Local throughput uses Ollama generation timing; "
+        "cloud throughput is completion tokens divided by client latency, so "
+        "these throughput values are not directly comparable. Tokenization differs "
+        "by provider, so token counts and "
         "throughput are not perfectly comparable. This small synthetic sample is "
         "not a production workload or a statistically powered quality study.",
         "",
         "## Business implications",
         "",
+    ]
+    by_provider = {row["provider"]: row for row in summary}
+    if "ollama" in by_provider and "openai" in by_provider:
+        local = by_provider["ollama"]
+        cloud = by_provider["openai"]
+        report_lines += [
+            "In this sample, cloud had higher observed task success "
+            "({:.1%} vs. {:.1%}), PII removal ({:.1%} vs. {:.1%}), and lower "
+            "mean client-observed latency ({:.1f} ms vs. {:.1f} ms). Local "
+            "preserved more critical business markers ({:.1%} vs. {:.1%}). "
+            "At the configured assumptions, estimated review-adjusted cost per "
+            "success was ${:.4f} cloud vs. ${:.4f} local. These are descriptive "
+            "results from 30 attempts per provider, not proof of general "
+            "superiority; the preservation trade-off and privacy/data-transfer "
+            "requirements need human review.".format(
+                cloud["task_success_rate"], local["task_success_rate"],
+                cloud["pii_redaction_completion_rate"],
+                local["pii_redaction_completion_rate"],
+                cloud["mean_latency_ms"], local["mean_latency_ms"],
+                local["business_preservation_rate"],
+                cloud["business_preservation_rate"],
+                cloud["review_adjusted_cost_per_success_usd"],
+                local["review_adjusted_cost_per_success_usd"],
+            ),
+            "",
+        ]
+    report_lines += [
         "Use the measured quality and review rates as a screening signal, not "
         "approval for automated production redaction. A single residual PII leak "
         "can be more consequential than average latency or cost. Validate with "

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate portfolio SVGs from the scored Phase 1 summary CSV."""
 
+import argparse
 import csv
 import html
 import math
@@ -83,9 +84,15 @@ def donut_path(cx, cy, radius, start_angle, end_angle):
     )
 
 
-def read_metrics():
-    with SUMMARY_PATH.open(newline="", encoding="utf-8") as handle:
-        row = next(csv.DictReader(handle))
+def read_metrics(summary_path):
+    summary_path = Path(summary_path)
+    if not summary_path.is_absolute():
+        summary_path = ROOT / summary_path
+    with summary_path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    row = next((item for item in rows if item.get("provider") == "ollama"), None)
+    if row is None:
+        raise ValueError("No Ollama Phase 1 row in summary: {}".format(summary_path))
     metrics = {}
     for key, value in row.items():
         if value in ("", None):
@@ -197,12 +204,12 @@ def quality_metrics(m):
     )
     p += [
         text(76, 72, "Quality is more than a successful API call", 30, NAVY, 700),
-        text(76, 108, "Detection claims and final text redaction are scored separately.",
+        text(76, 108,         "A PII claim counts only when the exact labeled value is actually removed.",
              17, MUTED),
     ]
     entries = [
-        ("PII detection precision", m["pii_precision"], BLUE, "Claims matched to labeled entities"),
-        ("PII detection recall", m["pii_recall"], BLUE, "Labeled entities represented in claims"),
+        ("PII claim-and-removal precision", m["pii_precision"], BLUE, "Exact claims whose values were removed"),
+        ("PII claim-and-removal recall", m["pii_recall"], BLUE, "Expected values correctly claimed and removed"),
         ("PII redaction recall", m["pii_redaction_completion_rate"], AMBER, "Ground-truth values actually removed"),
         ("Business information preserved", m["business_preservation_rate"], GREEN, "Critical markers retained"),
         ("Execution reliability", m["execution_reliability"], GREEN, "Requests returning a response"),
@@ -278,7 +285,7 @@ def success_gap(m):
     )
     p += [
         text(76, 72, "A completed request is not a completed business task", 30, NAVY, 700),
-        text(76, 108, "All 30 requests returned; strict quality and preservation criteria decide task success.",
+        text(76, 108, "All requests returned; strict quality and preservation criteria decide task success.",
              17, MUTED),
         rect(76, 226, 290, 170, BLUE_LIGHT, BLUE_LIGHT),
         text(221, 280, "30", 46, BLUE, 700, "middle"),
@@ -290,7 +297,9 @@ def success_gap(m):
         rect(635, 142, 428, 144, AMBER_LIGHT, AMBER_LIGHT),
         text(672, 192, "21", 38, AMBER, 700),
         text(750, 187, "require human review", 21, NAVY, 700),
-        text(672, 230, "70% of attempts · PII leak or unsupported claim", 16, MUTED),
+        text(672, 230, "{:.0%} of attempts · PII, claim, or business-check exception".format(
+            m["human_review_rows"] / m["attempts"] if m["attempts"] else 0
+        ), 16, MUTED),
         rect(635, 346, 428, 144, GREEN_LIGHT, GREEN_LIGHT),
         text(672, 396, "9", 38, GREEN, 700),
         text(750, 391, "business tasks pass", 21, NAVY, 700),
@@ -410,8 +419,14 @@ def economics(m):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--summary", default=str(SUMMARY_PATH),
+        help="Summary CSV containing the Phase 1 Ollama metrics",
+    )
+    args = parser.parse_args()
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
-    metrics = read_metrics()
+    metrics = read_metrics(args.summary)
     executive_dashboard(metrics)
     framework()
     quality_metrics(metrics)
@@ -419,7 +434,7 @@ def main():
     success_gap(metrics)
     privacy_gap(metrics)
     economics(metrics)
-    print("Generated 7 SVGs from {}".format(SUMMARY_PATH))
+    print("Generated 7 SVGs from {}".format(args.summary))
 
 
 if __name__ == "__main__":

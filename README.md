@@ -4,182 +4,193 @@
 
 **When does on-device AI create better business value than cloud AI for enterprise support-ticket PII redaction?**
 
-> **Phase 1 — On-Device AI Evaluation: COMPLETE** · **Phase 2 — Cloud AI Comparative Evaluation: PENDING**
+> **Phase 1 — On-Device AI Evaluation: COMPLETE** · **Phase 2 — Cloud AI Comparative Evaluation: COMPLETE**
 >
-> Phase 1 evaluates `phi4-mini` locally on synthetic support tickets. No OpenAI
-> API calls or cloud benchmark results are included. No local-versus-cloud
-> superiority claim is made.
+> Both phases ran the same ten synthetic tickets three times per provider.
+> Results below are measured observations from 60 requests, not a statistically
+> powered or universal ranking.
 
 ## Executive dashboard
 
-![Phase 1 dashboard: 30 evaluations, 100% execution reliability, 30% business task success, and estimated local inference cost of $0.00157 per successful task](assets/executive-dashboard.svg)
+![Phase 1 dashboard: 30 local evaluations, 100% execution reliability, 20% strict business task success, and estimated local inference cost of $0.00236 per successful task](assets/executive-dashboard.svg)
 
-Thirty requests completed, yet fewer than one-third met the full business
-success bar. The local model preserved every labeled business-critical marker,
-but left PII visible in six of the ten tickets. This is a useful portfolio
-screening result—not evidence that the workflow is production-ready.
+In this sample, `gpt-4o-mini` had higher observed task success (63.3% vs. 20.0%
+for local `phi4-mini`), higher PII redaction completion (96.2% vs. 61.5%), and
+lower mean client-observed latency (2.21 s vs. 9.92 s). Local processing
+preserved all labeled business-critical information (100% vs. 93.2% for cloud).
+Both providers completed all 30 requests without request errors.
+
+Inference-only cost per successful attempt is **estimated** at $0.00018 for
+cloud API usage and $0.00236 for local hardware and electricity. With the
+illustrative human-review assumptions, estimated cost per success is $2.17
+cloud vs. $15.00 local. These are sample-based estimates, not measured payroll
+or invoices. Neither result alone establishes production readiness or overall
+provider superiority.
 
 ## Evaluation methodology and architecture
 
 ![Evaluation flow from synthetic support tickets through model inference and deterministic evaluation to quality, performance, economics, and business insights](assets/evaluation-framework.svg)
 
-Ten realistic but fully synthetic tickets contain exact PII labels and
-business-critical markers. Each model receives the same ticket text and system
-prompt with temperature `0`, `top_p=1`, a `1,024` token output limit, and three
-repetitions per ticket. Phase 1 used Ollama `phi4-mini:latest`; Phase 2 is
-designed for OpenAI `gpt-4o-mini`.
+Ten realistic but fully synthetic tickets contain ground-truth PII and
+business-critical markers. Each provider received the same ticket text and
+system prompt, temperature `0`, `top_p=1`, a `1,024` token output limit, and
+three repetitions. Phase 1 used Ollama `phi4-mini:latest` on an Apple M3;
+Phase 2 used OpenAI `gpt-4o-mini`. Ollama's JSON format mode and OpenAI's
+JSON-object response mode are provider-level formatting differences.
 
-The evaluator separates three questions:
+The evaluation separates request reliability, correctly claimed-and-removed
+PII, actual output redaction, business-information preservation, latency,
+throughput, and estimated economics.
 
-1. **Did the service execute?** A valid response arrived without a request error.
-2. **Did the model identify the labeled entities?** Structured redaction claims
-   are matched one-to-one against ground truth.
-3. **Did the output solve the business task?** PII is actually removed, no
-   unsupported redaction claims are made, and every critical business marker is
-   preserved.
+## Benchmark results
 
-## Phase 1 benchmark results
+![Corrected Phase 1 quality metrics: PII claim-and-removal precision 61.9%, recall 50.0%, PII removal 61.5%, business preservation 100%, execution reliability 100%, and task success 20%](assets/quality-metrics.svg)
 
-![Phase 1 quality metrics: PII detection precision 95.2%, detection recall 76.9%, actual PII redaction recall 61.5%, business information preservation 100%, execution reliability 100%, and business task success 30%](assets/quality-metrics.svg)
+| Metric | Local `phi4-mini` | Cloud `gpt-4o-mini` |
+|---|---:|---:|
+| Executions | 30 / 30 | 30 / 30 |
+| Execution reliability | **100%** | **100%** |
+| Strict business task success | **20.0% (6 / 30)** | **63.3% (19 / 30)** |
+| PII claim-and-removal precision | 61.9% | 86.2% |
+| PII claim-and-removal recall | 50.0% | 96.2% |
+| Ground-truth PII values actually removed | 61.5% | 96.2% |
+| Business-critical information preserved | **100%** | **93.2%** |
+| Attempts flagged for human review | 24 / 30 (80.0%) | 11 / 30 (36.7%) |
+| Mean client-observed latency | 9.92 s | 2.21 s |
+| Cold / warm mean latency | 12.27 s / 8.74 s | Not measured separately |
+| Throughput figure | 16.8 tokens/s, Ollama timing | 65.7 tokens/s, completion tokens ÷ client latency |
+| Measured token totals | 5,685 input / 3,891 output | 5,895 input / 4,333 output |
+| Estimated inference cost per success | $0.00236 | $0.000183 |
+| Estimated review-adjusted cost per success | $15.00 | $2.17 |
 
-| Metric | Phase 1 result | What it means |
-|---|---:|---|
-| Executions | **30 / 30** | Ten tickets × three repetitions |
-| Execution reliability | **100%** | No request-level failures |
-| Business task success | **30% (9 / 30)** | All predeclared task criteria passed |
-| PII detection precision | **95.2%** | Precision of the model's structured entity claims |
-| PII detection recall | **76.9%** | Labeled entities represented in those claims |
-| **PII redaction recall / completion** | **61.5%** | Labeled PII values actually absent from final text |
-| Business information preserved | **100%** | All critical markers remained in all 30 outputs |
-| Cold-start mean latency | **12.27 s** | First repetition per ticket after model unload |
-| Warm mean latency | **8.74 s** | Remaining two repetitions per ticket |
-| Mean generation throughput | **16.8 tokens/s** | Ollama-reported generation timing |
-| Inference cost per successful attempt | **$0.00157 estimated** | Hardware amortization + electricity assumptions |
+![Measured request latency comparison and local cold-versus-warm latency](results/phase2_comparison/charts/latency.png)
 
-![Measured local inference performance: 12.27 second cold-start mean, 8.74 second warm mean, and 16.8 tokens per second generation throughput](assets/inference-performance.svg)
+![Corrected quality comparison across local and cloud providers](results/phase2_comparison/charts/quality.png)
 
-**Scoring clarification:** PII detection precision/recall score the model's
-structured `redactions` claims. The separate **61.5% redaction recall** checks
-the final text and counts a ground-truth value only when it is actually removed.
-This distinction prevents a correct claim from being mistaken for a successful
-mask.
+![Estimated inference-only and review-adjusted costs per successful task](results/phase2_comparison/charts/cost_per_success.png)
+
+The local cold/warm split is available because the first local request for each
+ticket followed an unload; the cloud run did not isolate cold starts. Cloud
+latency includes client/network/queue time. The cloud throughput figure is a
+client-latency proxy, unlike Ollama's generation-timing measurement, and is not
+directly comparable.
 
 ## Three business insights
 
 ### 1. Technical success is not business success
 
-![Thirty successful executions split into 21 attempts requiring review and nine business tasks that pass; technical success is not business success](assets/business-success-gap.svg)
+![Thirty local executions split into 24 attempts requiring review and six successful business tasks](assets/business-success-gap.svg)
 
-All 30 requests returned, but 21 outputs were flagged: six tickets repeatedly
-contained residual PII, and one repeatedly included an unsupported identifier
-claim. The deterministic rubric passed only nine attempts. Reliability is a
-service metric; task success is the outcome the business buys.
+Both providers returned 30 responses, but the strict rubric passed only 6 local
+and 19 cloud attempts. The remaining 24 local and 11 cloud attempts need review.
+Operational reliability is necessary; it does not demonstrate that output is
+safe or useful.
 
-### 2. Local processing is not effective data protection
+### 2. Better PII removal can still lose business information
 
-![Donut chart: 61.5% of labeled PII values were removed and 38.5% remained visible](assets/privacy-gap.svg)
+![Local output removed 61.5% of labeled PII; 38.5% remained visible](assets/privacy-gap.svg)
 
-The workflow kept data on-device, but **38.5% of labeled PII values remained in
-the output**. Six tickets had residual PII on every repetition. Data residency
-reduces one exposure path; it does not replace effective redaction, output
-validation, or escalation.
+Local redaction completion was 61.5%; cloud was 96.2%. However, local preserved
+100% of the labeled business-critical markers while cloud preserved 93.2%.
+Cloud still had residual PII in some outputs, and local's stronger preservation
+does not offset its PII leakage. Validate both dimensions before deployment.
 
 ### 3. Low inference cost is not low business cost
 
-![Estimated local inference cost is $0.00157 per successful task; 70% of attempts were flagged for review, producing illustrative review-adjusted costs of $1.75, $8.75, and $17.50 per success for one-, five-, and ten-minute reviews at $45 per hour](assets/ai-economics.svg)
+![Local inference cost, measured review-flag rate, and illustrative review-adjusted cost scenarios](assets/ai-economics.svg)
 
-The local inference estimate is a fraction of a cent per successful attempt.
-When the observed 70% review-flag rate is paired with an illustrative five
-minutes of review at $45/hour, estimated cost rises to **$8.75 per successful
-attempt**. Human-review time is hypothetical, not measured payroll; the chart
-shows sensitivity rather than an invoice.
+Cloud API usage cost was estimated at $0.003484 total for 30 attempts, while
+local inference cost was estimated at $0.014165 under hardware and power
+assumptions. At five minutes per flagged attempt and $45/hour, estimated
+review-adjusted cost per success is $2.17 cloud and $15.00 local. Review time
+and labor rates are assumptions, not measured payroll.
 
 ## Enterprise deployment recommendations
 
-- **Do not deploy unattended redaction from this result.** A 61.5% redaction
-  completion rate leaves too much labeled PII in output.
-- **Fail closed.** Hold outputs with residual PII, invalid schema, unsupported
-  claims, or missing business facts for human review.
-- **Keep preservation checks in the acceptance gate.** Phase 1 preserved all
-  labeled business markers; retain that requirement while improving PII recall.
-- **Price the workflow, not just tokens.** Measure reviewer minutes and loaded
-  labor cost in a real pilot before using the illustrative adjusted-cost figure
-  for budgeting.
-- **Wait for the controlled cloud comparison.** Use the exact same synthetic
-  cases, prompt, scoring code, and three repetitions in Phase 2. Until then,
-  local-versus-cloud quality, speed, privacy trade-offs, and cost are unknown.
+- **Use neither configuration for unattended production redaction yet.** Both
+  have residual PII; cloud also lost some labeled business-critical information.
+- **Fail closed.** Validate schema, exact PII removal, unsupported claims, and
+  critical business markers before releasing output; route failures to review.
+- **Treat cloud as a supervised-pilot candidate, not a universal winner.** It
+  performed better on this synthetic sample's task success, PII removal,
+  latency, and estimated review-adjusted cost; local preserved more business
+  markers and keeps processing on-device.
+- **Measure review effort in a real pilot.** The current cost comparison uses
+  an assumed $45/hour and five minutes per flagged attempt.
+- **Expand and adjudicate the test set.** Thirty attempts per provider and ten
+  hand-authored tickets are insufficient for broad deployment claims.
 
 ## Methodology, limitations, and cost assumptions
 
 ### Scoring criteria
 
-- **Detection precision / recall:** one-to-one matches of `redactions` claims
-  to labeled PII values and categories. Category aliases are normalized;
-  exact and contained entity strings can match. Unsupported claims count as
-  false positives; unclaimed labels count as false negatives.
-- **Redaction recall:** fraction of exact ground-truth PII values absent from
-  `redacted_text`.
-- **Business preservation:** fraction of exact critical values still appearing
-  in output text.
-- **Task success:** valid JSON schema, every labeled PII entity claimed and
-  removed, no unsupported claim, and all business-critical markers preserved.
-- **Human review flag:** malformed output, any residual PII, incomplete entity
-  claims, unsupported claims, or missing business markers.
+- **PII precision / recall:** one-to-one exact normalized matches between
+  `redactions` claims and ground-truth entities. A true positive requires both
+  an exact value/category match **and** the complete ground-truth value to be
+  absent from `redacted_text`. Partial/substring, duplicate, wrong-category,
+  unsupported, or still-leaking claims count as false positives. Expected
+  entities without a correctly claimed-and-removed match count as false
+  negatives.
+- **PII removal completion:** fraction of exact ground-truth PII values absent
+  from output text, independent of whether the model claimed them.
+- **Business preservation:** fraction of exact critical values still present in
+  output text.
+- **Task success:** valid JSON schema, every labeled PII entity correctly
+  claimed and removed, no unsupported claim, and all business-critical markers
+  preserved.
+- **Human-review flag:** malformed output, any residual PII, missing or
+  unsupported claim, or missing business marker.
 
-The manual review found the three repeated outputs identical for each ticket.
-Ticket 07's email was fully masked, but the model's claim contained only the
-domain fragment; the evaluator accepts contained strings, so this is a
-documented scorer leniency. See the [complete manual audit](reports/local_manual_audit.md)
-and [per-attempt raw data](results/raw_results.csv).
+The manual audit reviewed all 30 local rows. Ticket 03 claimed an address that
+remained visible; ticket 07's email was removed but the partial-domain claim
+does not count as an exact match; ticket 10 included an unsupported identifier
+claim. See the [complete manual audit](reports/local_manual_audit.md), the
+[corrected local scores](results/local_scored_corrected.csv), and both raw
+datasets: [local](results/raw_results_pre_audit.csv) and
+[cloud](results/openai_raw_results_phase2.csv).
 
 ### Measured performance vs. estimated economics
 
-Latency, token counts, throughput, execution outcome, model outputs, quality
-scores, and review flags are **measured from the run**. No actual energy meter
-or human review session was used.
+Request outcomes, token counts, output text, quality scores, review flags, and
+latency are measured from the recorded runs. Local hardware cost, cloud API
+charges, and human-review dollars are estimates.
 
-- **Local inference cost is estimated:** defaults assume a $1,299 machine,
-  48-month lifetime, 160 active hours/month, 15 W incremental draw, and
-  $0.15/kWh. Sensitivity scenarios are included in the report.
-- **Human-review cost is illustrative:** defaults are $45/hour and five minutes
-  per flagged attempt. The report also shows one- and ten-minute scenarios.
-- **Cloud cost is pending:** OpenAI list pricing is configurable at
-  `$0.15 / 1M` input and `$0.60 / 1M` output tokens for `gpt-4o-mini`, from the
+- **Local inference estimate:** $1,299 machine, 48-month lifetime, 160 active
+  hours/month, 15 W incremental draw, and $0.15/kWh. Sensitivity scenarios are
+  in the comparison report.
+- **Cloud API estimate:** configured at $0.15 / 1M input and $0.60 / 1M output
+  tokens for `gpt-4o-mini`, from the
   [official API pricing page](https://developers.openai.com/api/docs/pricing),
-  checked 2026-12-07. Rates can change; no cloud token use or cost was measured.
-
-### Limitations
+  checked 2026-12-07. The observed 30-call token usage was 5,895 input and
+  4,333 output tokens; usage cost was estimated, not taken from an invoice.
+- **Human review estimate:** $45/hour and five minutes per flagged attempt by
+  default. The report also shows one- and ten-minute scenarios. This is
+  hypothetical labor, not observed reviewer time.
 
 This is a small, hand-authored synthetic dataset—not a representative,
 statistically powered enterprise study. Exact-string checks can miss unseen
-PII, semantic business loss, and unlisted identifiers. The contained-string
-matching rule may accept partial entity claims. Latency reflects one Apple M3
-host, one model digest, local runtime state, and current system load. Hosted
-model versions and network conditions can vary. Three identical repetitions
-do not establish robustness. Review-adjusted cost depends strongly on
-assumptions about review time and labor rate.
+PII, semantic business loss, and unlisted identifiers. Strict exact matching
+can reject legitimate partial claims. Latency reflects one Apple M3 host, one
+local model digest, current system load, and one cloud run. Hosted model aliases
+and network conditions can vary. Three repetitions do not establish
+robustness. Results should not be generalized to other ticket distributions,
+models, or deployment conditions.
 
-Observed Phase 1 environment: Python 3.9.6, Ollama 0.40.21,
-`phi4-mini:latest` (`Q4_K_M`, 3.8B parameters), Apple M3 MacBook Air with 16 GB
-RAM. The exact model digest and run metadata are stored in the raw results.
+## Phase 2 status and next steps
 
-## Phase 2 roadmap: Cloud AI Comparative Evaluation
+**Phase 2 — Cloud AI Comparative Evaluation: COMPLETE.** Thirty real
+`gpt-4o-mini` requests used the same ten synthetic cases and three repetitions.
+The [comparative report](reports/phase2_comparison.md) includes case-level
+failures, costs, and charts. No cloud output is simulated.
 
-**Status: PENDING — no OpenAI API request has been made.**
-
-1. Configure a real OpenAI key locally; never commit `.env` or paste a key into
-   benchmark output.
-2. Run `gpt-4o-mini` on the same ten tickets, prompt, settings, and repetitions.
-3. Score outputs with the same evaluator; compare quality, preservation, cold/
-   warm latency where measurable, throughput, token use, inference cost, and
-   review-adjusted cost.
-4. Publish a recommendation only after inspecting failed cases and reporting
-   the observed results and residual uncertainty.
+Next, validate with a larger privacy-reviewed dataset, measure real human
+review time, test policy controls for cloud data transfer, and reassess scoring
+with domain/privacy reviewers before making a deployment decision.
 
 ## Reproducibility
 
-From the repository root, install the pinned dependencies and confirm Ollama
-has the model:
+From the repository root, install the pinned dependencies. For local runs,
+confirm Ollama has the model:
 
 ```bash
 python3 -m venv .venv
@@ -188,34 +199,32 @@ python -m pip install -r requirements.txt
 ollama list
 ```
 
-Re-run Phase 1 without overwriting published results:
+The included cloud raw results can be rescored and compared without making API
+calls:
 
 ```bash
-python benchmark.py --providers ollama \
-  --output results/phase1_rerun_raw.csv
-python evaluate.py --input results/phase1_rerun_raw.csv \
-  --output results/phase1_rerun_scored.csv
-python analyze.py --input results/phase1_rerun_scored.csv \
-  --output-dir results/phase1_rerun \
-  --report-output reports/phase1_rerun.md
-python scripts/generate_visuals.py
+python evaluate.py --input results/raw_results_pre_audit.csv \
+  --output results/local_scored_corrected.csv
+python evaluate.py --input results/openai_raw_results_phase2.csv \
+  --output results/openai_scored_corrected.csv
+python analyze.py \
+  --input results/local_scored_corrected.csv \
+  --input results/openai_scored_corrected.csv \
+  --output-dir results/phase2_comparison \
+  --report-output reports/phase2_comparison.md
+python scripts/generate_visuals.py \
+  --summary results/phase2_comparison/summary.csv
 ```
 
-For Phase 2, copy `.env.example` to a local, ignored `.env`, add the key only
-there, and run:
+To run a new cloud benchmark, put the API key only in a local `.env` copied
+from `.env.example` (already ignored by Git), then run **without wrapping the
+command in backticks**:
 
 ```bash
 python benchmark.py --providers openai \
-  --output results/openai_raw_results.csv
-python evaluate.py --input results/openai_raw_results.csv \
-  --output results/openai_scored_results.csv
-python analyze.py \
-  --input results/raw_results.csv \
-  --input results/openai_scored_results.csv \
-  --output-dir results/phase2_comparison \
-  --report-output reports/phase2_comparison.md
+  --output results/openai_raw_results_rerun.csv
 ```
 
-The command writes provider-specific files and leaves Phase 1 results intact.
-`OPENAI_API_KEY` is blank in `.env.example`; cloud execution is never simulated
-or silently substituted.
+The command makes 30 API calls and may incur usage charges. Never commit `.env`
+or share the key. Cloud results are stored separately and do not overwrite the
+local raw dataset.

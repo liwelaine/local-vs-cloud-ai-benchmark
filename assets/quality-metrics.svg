@@ -3,17 +3,17 @@
 <desc id="desc">Precision and recall for redaction claims, actual PII removal, business information preservation, execution reliability, and task success.</desc>
 <rect x="0" y="0" width="1440" height="780" rx="0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="1"/>
 <text x="76" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#14243B" text-anchor="start">Quality is more than a successful API call</text>
-<text x="76" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#65758B" text-anchor="start">Detection claims and final text redaction are scored separately.</text>
-<text x="82" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="650" fill="#14243B" text-anchor="start">PII detection precision</text>
-<text x="82" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#65758B" text-anchor="start">Claims matched to labeled entities</text>
+<text x="76" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#65758B" text-anchor="start">A PII claim counts only when the exact labeled value is actually removed.</text>
+<text x="82" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="650" fill="#14243B" text-anchor="start">PII claim-and-removal precision</text>
+<text x="82" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#65758B" text-anchor="start">Exact claims whose values were removed</text>
 <rect x="520" y="184" width="690" height="32" rx="10" fill="#E8EDF4" stroke="#E8EDF4" stroke-width="1"/>
-<rect x="520" y="184" width="657.1428571428571" height="32" rx="10" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
-<text x="1234" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3268D8" text-anchor="start">95.2%</text>
-<text x="82" y="288" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="650" fill="#14243B" text-anchor="start">PII detection recall</text>
-<text x="82" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#65758B" text-anchor="start">Labeled entities represented in claims</text>
+<rect x="520" y="184" width="427.14285714285717" height="32" rx="10" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
+<text x="1234" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3268D8" text-anchor="start">61.9%</text>
+<text x="82" y="288" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="650" fill="#14243B" text-anchor="start">PII claim-and-removal recall</text>
+<text x="82" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#65758B" text-anchor="start">Expected values correctly claimed and removed</text>
 <rect x="520" y="270" width="690" height="32" rx="10" fill="#E8EDF4" stroke="#E8EDF4" stroke-width="1"/>
-<rect x="520" y="270" width="530.7692307692308" height="32" rx="10" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
-<text x="1234" y="294" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3268D8" text-anchor="start">76.9%</text>
+<rect x="520" y="270" width="345.0" height="32" rx="10" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
+<text x="1234" y="294" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3268D8" text-anchor="start">50.0%</text>
 <text x="82" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="650" fill="#14243B" text-anchor="start">PII redaction recall</text>
 <text x="82" y="400" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#65758B" text-anchor="start">Ground-truth values actually removed</text>
 <rect x="520" y="356" width="690" height="32" rx="10" fill="#E8EDF4" stroke="#E8EDF4" stroke-width="1"/>
@@ -32,7 +32,7 @@
 <text x="82" y="632" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="650" fill="#14243B" text-anchor="start">Business task success</text>
 <text x="82" y="658" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#65758B" text-anchor="start">All strict criteria satisfied</text>
 <rect x="520" y="614" width="690" height="32" rx="10" fill="#E8EDF4" stroke="#E8EDF4" stroke-width="1"/>
-<rect x="520" y="614" width="207.0" height="32" rx="10" fill="#A85C00" stroke="#A85C00" stroke-width="1"/>
-<text x="1234" y="638" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#A85C00" text-anchor="start">30.0%</text>
+<rect x="520" y="614" width="138.0" height="32" rx="10" fill="#A85C00" stroke="#A85C00" stroke-width="1"/>
+<text x="1234" y="638" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#A85C00" text-anchor="start">20.0%</text>
 <text x="82" y="730" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Precision/recall score the model&#x27;s structured detection claims; redaction recall checks the output text itself.</text>
 </svg>

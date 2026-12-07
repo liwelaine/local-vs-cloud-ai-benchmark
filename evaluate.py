@@ -71,26 +71,22 @@ def score_row(row, case):
         (normalized(item["value"]), canonical_category(item["category"]))
         for item in case["pii"]
     }
-    predicted = {
+    predictions = [
         (normalized(item["original"]), canonical_category(item["category"]))
         for item in claims
+    ]
+    redacted_expected = {
+        entity for entity in expected if entity[0] not in normalized(redacted_text)
     }
     unmatched_expected = set(expected)
     true_positive = 0
-    for claim_value, claim_category in sorted(predicted):
-        match = next((
-            entity for entity in sorted(unmatched_expected)
-            if entity[1] == claim_category
-            and (entity[0] in claim_value or claim_value in entity[0])
-        ), None)
-        if match is not None:
-            unmatched_expected.remove(match)
+    for prediction in predictions:
+        if prediction in unmatched_expected and prediction in redacted_expected:
+            unmatched_expected.remove(prediction)
             true_positive += 1
-    false_positive = len(predicted) - true_positive
+    false_positive = len(predictions) - true_positive
     false_negative = len(expected) - true_positive
-    redacted_entities = sum(
-        value not in normalized(redacted_text) for value, _ in expected
-    )
+    redacted_entities = len(redacted_expected)
     leaked = redacted_entities != len(expected)
     business_preserved = sum(
         1 for item in case["business_critical"]

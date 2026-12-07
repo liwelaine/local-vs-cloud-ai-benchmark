@@ -20,12 +20,12 @@
 <rect x="76" y="456" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
 <rect x="100" y="482" width="7" height="138" rx="3" fill="#A85C00" stroke="#A85C00" stroke-width="1"/>
 <text x="130" y="514" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#65758B" text-anchor="start">Business task success</text>
-<text x="130" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#A85C00" text-anchor="start">30%</text>
-<text x="130" y="614" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">9 / 30 met every success criterion</text>
+<text x="130" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#A85C00" text-anchor="start">20%</text>
+<text x="130" y="614" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">6 / 30 met every success criterion</text>
 <rect x="720" y="456" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
 <rect x="744" y="482" width="7" height="138" rx="3" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
 <text x="774" y="514" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#65758B" text-anchor="start">Inference cost / success</text>
-<text x="774" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#3268D8" text-anchor="start">$0.00157</text>
+<text x="774" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#3268D8" text-anchor="start">$0.00236</text>
 <text x="774" y="614" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">Estimated from hardware + electricity assumptions</text>
 <path d="M76 690 L1364 690" fill="none" stroke="#DCE4EF" stroke-width="2"/>
 <text x="76" y="728" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#26374D" text-anchor="start">Measured: execution, task success, latency, throughput, and review flags.</text>
