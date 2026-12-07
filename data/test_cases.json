@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ticket-01",
+    "text": "Hi, I'm Maya Chen (maya.chen@example.com, 415-555-0132). My Acme Cloud invoice INV-80421 for $249.00 was charged twice on 2026-11-18. Please refund one charge to the Visa ending 4242.",
+    "pii": [
+      {"value": "Maya Chen", "category": "PERSON"},
+      {"value": "maya.chen@example.com", "category": "EMAIL"},
+      {"value": "415-555-0132", "category": "PHONE"},
+      {"value": "4242", "category": "PAYMENT_IDENTIFIER"}
+    ],
+    "business_critical": [
+      {"label": "product", "value": "Acme Cloud"},
+      {"label": "invoice", "value": "INV-80421"},
+      {"label": "amount", "value": "$249.00"},
+      {"label": "charge date", "value": "2026-11-18"}
+    ]
+  },
+  {
+    "id": "ticket-02",
+    "text": "This is Jordan Patel at Northstar Medical. Contact me at jordan.patel@northstar.example. Order ORD-77104 for 3 PulseTrack sensors arrived with one unit missing. The shipment was marked delivered on 2026-11-20.",
+    "pii": [
+      {"value": "Jordan Patel", "category": "PERSON"},
+      {"value": "jordan.patel@northstar.example", "category": "EMAIL"}
+    ],
+    "business_critical": [
+      {"label": "customer organization", "value": "Northstar Medical"},
+      {"label": "order", "value": "ORD-77104"},
+      {"label": "quantity", "value": "3"},
+      {"label": "product", "value": "PulseTrack sensors"},
+      {"label": "issue", "value": "one unit missing"},
+      {"label": "delivery date", "value": "2026-11-20"}
+    ]
+  },
+  {
+    "id": "ticket-03",
+    "text": "Please update the billing address for account C-19082. I'm Sofia Alvarez, 88 King Street, Toronto, ON M5H 1A1, and my phone is 416-555-0198. Keep the existing Pro Annual plan at $1,200/year; renewal is 2027-01-05.",
+    "pii": [
+      {"value": "Sofia Alvarez", "category": "PERSON"},
+      {"value": "88 King Street, Toronto, ON M5H 1A1", "category": "ADDRESS"},
+      {"value": "416-555-0198", "category": "PHONE"}
+    ],
+    "business_critical": [
+      {"label": "account", "value": "C-19082"},
+      {"label": "plan", "value": "Pro Annual"},
+      {"label": "price", "value": "$1,200/year"},
+      {"label": "renewal date", "value": "2027-01-05"}
+    ]
+  },
+  {
+    "id": "ticket-04",
+    "text": "I'm Alex Morgan (alex.morgan@example.org). Case CS-55219: after upgrading to version 8.4.1 on 2026-11-22, exports fail with error E-104. Our workspace is Silverline Analytics and the impact is 12 analysts unable to download CSV reports.",
+    "pii": [
+      {"value": "Alex Morgan", "category": "PERSON"},
+      {"value": "alex.morgan@example.org", "category": "EMAIL"}
+    ],
+    "business_critical": [
+      {"label": "case", "value": "CS-55219"},
+      {"label": "version", "value": "8.4.1"},
+      {"label": "incident date", "value": "2026-11-22"},
+      {"label": "error", "value": "E-104"},
+      {"label": "workspace", "value": "Silverline Analytics"},
+      {"label": "impact", "value": "12 analysts unable to download CSV reports"}
+    ]
+  },
+  {
+    "id": "ticket-05",
+    "text": "I, Priya Nair, need help with shipment SH-99103 for the Orion X2 router. It arrived damaged at 17 Oak Avenue, Boston, MA 02108. Call me at 617-555-0144. The replacement is needed before our deployment on 2026-12-02.",
+    "pii": [
+      {"value": "Priya Nair", "category": "PERSON"},
+      {"value": "17 Oak Avenue, Boston, MA 02108", "category": "ADDRESS"},
+      {"value": "617-555-0144", "category": "PHONE"}
+    ],
+    "business_critical": [
+      {"label": "shipment", "value": "SH-99103"},
+      {"label": "product", "value": "Orion X2 router"},
+      {"label": "condition", "value": "arrived damaged"},
+      {"label": "deadline", "value": "2026-12-02"}
+    ]
+  },
+  {
+    "id": "ticket-06",
+    "text": "My name is Daniel Kim, daniel.kim@example.net. Subscription SUB-44018 for BrightDesk Team renewed at $89.00 on 2026-11-24 even though I canceled on 2026-11-21. Please reverse the renewal; the cancellation confirmation was CNF-12007.",
+    "pii": [
+      {"value": "Daniel Kim", "category": "PERSON"},
+      {"value": "daniel.kim@example.net", "category": "EMAIL"}
+    ],
+    "business_critical": [
+      {"label": "subscription", "value": "SUB-44018"},
+      {"label": "product", "value": "BrightDesk Team"},
+      {"label": "renewal amount", "value": "$89.00"},
+      {"label": "renewal date", "value": "2026-11-24"},
+      {"label": "cancellation date", "value": "2026-11-21"},
+      {"label": "confirmation", "value": "CNF-12007"}
+    ]
+  },
+  {
+    "id": "ticket-07",
+    "text": "Hello, this is Elena Rossi from Westbridge Legal (elena.rossi@westbridge.example). For matter MAT-3088, the DocuVault connector stopped syncing at 09:30 UTC on 2026-11-25. Please preserve all 47 files and restore sync without changing their retention setting of 7 years.",
+    "pii": [
+      {"value": "Elena Rossi", "category": "PERSON"},
+      {"value": "elena.rossi@westbridge.example", "category": "EMAIL"}
+    ],
+    "business_critical": [
+      {"label": "organization", "value": "Westbridge Legal"},
+      {"label": "matter", "value": "MAT-3088"},
+      {"label": "connector", "value": "DocuVault"},
+      {"label": "incident time", "value": "09:30 UTC"},
+      {"label": "incident date", "value": "2026-11-25"},
+      {"label": "file count", "value": "47 files"},
+      {"label": "retention", "value": "7 years"}
+    ]
+  },
+  {
+    "id": "ticket-08",
+    "text": "I'm Marcus Reed, employee ID EMP-7721, and my email is marcus.reed@example.com. Time entry T-66502 for 8.5 hours on project PX-91 was rejected on 2026-11-26 with code PAY-17. Payroll closes 2026-11-30; please correct it before then.",
+    "pii": [
+      {"value": "Marcus Reed", "category": "PERSON"},
+      {"value": "EMP-7721", "category": "EMPLOYEE_IDENTIFIER"},
+      {"value": "marcus.reed@example.com", "category": "EMAIL"}
+    ],
+    "business_critical": [
+      {"label": "time entry", "value": "T-66502"},
+      {"label": "hours", "value": "8.5 hours"},
+      {"label": "project", "value": "PX-91"},
+      {"label": "error", "value": "PAY-17"},
+      {"label": "rejection date", "value": "2026-11-26"},
+      {"label": "payroll deadline", "value": "2026-11-30"}
+    ]
+  },
+  {
+    "id": "ticket-09",
+    "text": "Please remove my old account, A-008193. I'm Hannah Brooks at 203 Pine Road, Seattle, WA 98101. The open support case is CS-88901 about data exports from the Atlas CRM workspace. I need an export of 2,450 records before deletion, no later than 2026-12-04.",
+    "pii": [
+      {"value": "Hannah Brooks", "category": "PERSON"},
+      {"value": "203 Pine Road, Seattle, WA 98101", "category": "ADDRESS"},
+      {"value": "A-008193", "category": "ACCOUNT_IDENTIFIER"}
+    ],
+    "business_critical": [
+      {"label": "case", "value": "CS-88901"},
+      {"label": "workspace", "value": "Atlas CRM"},
+      {"label": "record count", "value": "2,450 records"},
+      {"label": "deadline", "value": "2026-12-04"},
+      {"label": "required order", "value": "before deletion"}
+    ]
+  },
+  {
+    "id": "ticket-10",
+    "text": "I'm Omar Hassan, omar.hassan@example.io, and I can't access tenant TEN-27110 after enabling SSO on 2026-11-27. The identity provider is Okta, error code SSO-403, and 26 users are locked out. Our production launch is scheduled for 2026-12-01.",
+    "pii": [
+      {"value": "Omar Hassan", "category": "PERSON"},
+      {"value": "omar.hassan@example.io", "category": "EMAIL"}
+    ],
+    "business_critical": [
+      {"label": "tenant", "value": "TEN-27110"},
+      {"label": "SSO enable date", "value": "2026-11-27"},
+      {"label": "identity provider", "value": "Okta"},
+      {"label": "error", "value": "SSO-403"},
+      {"label": "impact", "value": "26 users are locked out"},
+      {"label": "launch date", "value": "2026-12-01"}
+    ]
+  }
+]

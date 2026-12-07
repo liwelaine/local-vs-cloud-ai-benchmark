@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+<title id="title">Inference and human review economics</title>
+<desc id="desc">Estimated local inference cost is 0.00157 dollars per successful task. At a measured 70 percent review flag rate, illustrative labor scenarios produce higher adjusted cost estimates.</desc>
+<rect x="0" y="0" width="1440" height="760" rx="0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="1"/>
+<text x="76" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#14243B" text-anchor="start">Inference is cheap; exception handling can dominate</text>
+<text x="76" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#65758B" text-anchor="start">Measured review flags are paired with illustrative labor assumptions—not observed payroll.</text>
+<rect x="76" y="156" width="380" height="242" rx="18" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<text x="112" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#3268D8" text-anchor="start">ESTIMATED INFERENCE</text>
+<text x="112" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#3268D8" text-anchor="start">$0.00157</text>
+<text x="112" y="297" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#14243B" text-anchor="start">per successful task</text>
+<text x="112" y="354" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Estimated benchmark total: $0.01416</text>
+<rect x="76" y="424" width="380" height="208" rx="18" fill="#FFF3DF" stroke="#FFF3DF" stroke-width="1"/>
+<text x="112" y="472" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#A85C00" text-anchor="start">MEASURED REVIEW FLAG RATE</text>
+<text x="112" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="42" font-weight="700" fill="#A85C00" text-anchor="start">70%</text>
+<text x="112" y="570" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#14243B" text-anchor="start">21 of 30 attempts flagged</text>
+<text x="520" y="176" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#14243B" text-anchor="start">Illustrative review-adjusted cost per successful task</text>
+<text x="520" y="212" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">Assumption: $45/hour · 9 successful attempts · 21 review flags</text>
+<rect x="520" y="250" width="800" height="82" rx="14" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<text x="550" y="283" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#14243B" text-anchor="start">1 min per review</text>
+<text x="830" y="283" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">review labor $15.75</text>
+<text x="1278" y="283" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#A85C00" text-anchor="end">$1.75</text>
+<rect x="520" y="354" width="800" height="82" rx="14" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<text x="550" y="387" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#14243B" text-anchor="start">5 min per review</text>
+<text x="830" y="387" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">review labor $78.75</text>
+<text x="1278" y="387" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#A85C00" text-anchor="end">$8.75</text>
+<rect x="520" y="458" width="800" height="82" rx="14" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<text x="550" y="491" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#14243B" text-anchor="start">10 min per review</text>
+<text x="830" y="491" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">review labor $157.50</text>
+<text x="1278" y="491" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#A85C00" text-anchor="end">$17.50</text>
+<path d="M520 622 L1320 622" fill="none" stroke="#DCE4EF" stroke-width="2"/>
+<text x="520" y="660" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Inference dollars are modeled from time, hardware, and power. Review dollars are hypothetical labor scenarios.</text>
+<text x="520" y="688" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Neither is an observed invoice; Phase 2 API pricing is pending.</text>
+<rect x="76" y="674" width="380" height="54" rx="14" fill="#14243B" stroke="#14243B" stroke-width="1"/>
+<text x="266" y="708" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">LOW INFERENCE COST ≠ LOW BUSINESS COST</text>
+</svg>

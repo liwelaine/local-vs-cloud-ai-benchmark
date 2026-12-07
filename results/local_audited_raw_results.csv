@@ -1,0 +1,403 @@
+run_id,timestamp_utc,provider,model,case_id,repeat,python_version,host_platform,host_architecture,ollama_version,model_digest,model_quantization,model_parameter_size,temperature,top_p,max_output_tokens,cold_start,e2e_latency_ms,server_latency_ms,model_load_ms,input_tokens,output_tokens,generation_tokens_per_second,output_json_valid,raw_output,error,pii_true_positive,pii_false_positive,pii_false_negative,pii_precision,pii_recall,business_fields_preserved,business_fields_total,business_preservation_rate,task_success,human_review_required,estimated_api_cost_usd,estimated_local_cost_usd,pii_entities_redacted,pii_entities_expected,pii_redaction_completion_rate,estimated_human_review_cost_usd
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:23.337870+00:00,ollama,phi4-mini:latest,ticket-01,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,7936.581999999999,7923.331959,2584.615709,183,125,26.743619828104848,True,"{
+  ""redacted_text"": ""Hi, I'm [REDACTED] (maya.chen@example.com, 415-555-0132). My Acme Cloud invoice INV-80421 for $249.00 was charged twice on 2026-11-18. Please refund one charge to the Visa ending 4242."",
+  ""redactions"": [
+    {
+      ""original"": ""maya.chen@example.com"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""415-555-0132"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,2,0,2,1.0,0.5,4,4,1.0,False,True,,0.0003778488192621527,1,4,0.25,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:31.275251+00:00,ollama,phi4-mini:latest,ticket-01,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,5279.102499999999,5237.146333,10.559,183,125,24.395213385907297,True,"{
+  ""redacted_text"": ""Hi, I'm [REDACTED] (maya.chen@example.com, 415-555-0132). My Acme Cloud invoice INV-80421 for $249.00 was charged twice on 2026-11-18. Please refund one charge to the Visa ending 4242."",
+  ""redactions"": [
+    {
+      ""original"": ""maya.chen@example.com"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""415-555-0132"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,2,0,2,1.0,0.5,4,4,1.0,False,True,,0.000251330188031684,1,4,0.25,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:36.555169+00:00,ollama,phi4-mini:latest,ticket-01,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,4667.916542000002,4648.378791,2.338791,183,125,27.56333503123477,True,"{
+  ""redacted_text"": ""Hi, I'm [REDACTED] (maya.chen@example.com, 415-555-0132). My Acme Cloud invoice INV-80421 for $249.00 was charged twice on 2026-11-18. Please refund one charge to the Visa ending 4242."",
+  ""redactions"": [
+    {
+      ""original"": ""maya.chen@example.com"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""415-555-0132"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,2,0,2,1.0,0.5,4,4,1.0,False,True,,0.00022223253710589415,1,4,0.25,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:41.232098+00:00,ollama,phi4-mini:latest,ticket-02,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,7039.811374999999,7030.883083,3198.5805,176,92,28.84527052003947,True,"{
+  ""redacted_text"": ""This is Jordan Patel at Northstar Medical. Contact me at [REDACTED]. Order ORD-77104 for 3 PulseTrack sensors arrived with one unit missing. The shipment was marked delivered on 2026-11-20."",
+  ""redactions"": [
+    {
+      ""original"": ""jordan.patel@northstar.example"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,1,0,1,1.0,0.5,6,6,1.0,False,True,,0.00033515490873426644,1,2,0.5,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:48.273174+00:00,ollama,phi4-mini:latest,ticket-02,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,5456.430459,5443.358458,0.672625,176,92,17.110494926645263,True,"{
+  ""redacted_text"": ""This is Jordan Patel at Northstar Medical. Contact me at [REDACTED]. Order ORD-77104 for 3 PulseTrack sensors arrived with one unit missing. The shipment was marked delivered on 2026-11-20."",
+  ""redactions"": [
+    {
+      ""original"": ""jordan.patel@northstar.example"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,1,0,1,1.0,0.5,6,6,1.0,False,True,,0.0002597725073991797,1,2,0.5,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:53.729928+00:00,ollama,phi4-mini:latest,ticket-02,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,5215.972042,5201.697042,3.487417,176,92,18.639434722673574,True,"{
+  ""redacted_text"": ""This is Jordan Patel at Northstar Medical. Contact me at [REDACTED]. Order ORD-77104 for 3 PulseTrack sensors arrived with one unit missing. The shipment was marked delivered on 2026-11-20."",
+  ""redactions"": [
+    {
+      ""original"": ""jordan.patel@northstar.example"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,1,0,1,1.0,0.5,6,6,1.0,False,True,,0.0002483246411835851,1,2,0.5,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:08:58.956068+00:00,ollama,phi4-mini:latest,ticket-03,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,11173.186209000001,11153.179125,2435.397084,192,160,19.9076013567528,True,"{
+  ""redacted_text"": ""Please update the billing address for account C-19082. I'm [REDACTED], 88 King Street, Toronto, ON M5H 1A1, and my phone is [REDACTED]. Keep the existing Pro Annual plan at $1,200/year; renewal is 2027-01-05."",
+  ""redactions"": [
+    {
+      ""original"": ""Sofia Alvarez"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""88 King Street, Toronto, ON M5H 1A1"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""416-555-0198"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,3,0,0,1.0,1.0,4,4,1.0,False,True,,0.0005319387132227474,2,3,0.6666666666666666,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:09:10.129527+00:00,ollama,phi4-mini:latest,ticket-03,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,10650.694041,10306.582208,1.61875,192,160,15.716987352147353,True,"{
+  ""redacted_text"": ""Please update the billing address for account C-19082. I'm [REDACTED], 88 King Street, Toronto, ON M5H 1A1, and my phone is [REDACTED]. Keep the existing Pro Annual plan at $1,200/year; renewal is 2027-01-05."",
+  ""redactions"": [
+    {
+      ""original"": ""Sofia Alvarez"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""88 King Street, Toronto, ON M5H 1A1"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""416-555-0198"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,3,0,0,1.0,1.0,4,4,1.0,False,True,,0.0005070636412141015,2,3,0.6666666666666666,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:09:20.859966+00:00,ollama,phi4-mini:latest,ticket-03,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,11829.310833999998,11622.197959,72.145625,192,160,14.169520422839744,True,"{
+  ""redacted_text"": ""Please update the billing address for account C-19082. I'm [REDACTED], 88 King Street, Toronto, ON M5H 1A1, and my phone is [REDACTED]. Keep the existing Pro Annual plan at $1,200/year; renewal is 2027-01-05."",
+  ""redactions"": [
+    {
+      ""original"": ""Sofia Alvarez"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""88 King Street, Toronto, ON M5H 1A1"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""416-555-0198"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,3,0,0,1.0,1.0,4,4,1.0,False,True,,0.0005631758269884808,2,3,0.6666666666666666,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:09:32.750537+00:00,ollama,phi4-mini:latest,ticket-04,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,18523.558167000003,17306.945375,4318.455667,187,106,9.209665596173368,True,"{
+  ""redacted_text"": ""I'm [REDACTED] (alex.morgan@example.org). Case CS-55219: after upgrading to version 8.4.1 on 2026-11-22, exports fail with error E-104. Our workspace is Silverline Analytics and the impact is 12 analysts unable to download CSV reports."",
+  ""redactions"": [
+    {
+      ""original"": ""alex.morgan@example.org"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,1,0,1,1.0,0.5,6,6,1.0,False,True,,0.0008818789476294402,1,2,0.5,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:09:51.405020+00:00,ollama,phi4-mini:latest,ticket-04,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,13087.776583999997,12419.650875,15.468125,187,106,9.513560009158146,True,"{
+  ""redacted_text"": ""I'm [REDACTED] (alex.morgan@example.org). Case CS-55219: after upgrading to version 8.4.1 on 2026-11-22, exports fail with error E-104. Our workspace is Silverline Analytics and the impact is 12 analysts unable to download CSV reports."",
+  ""redactions"": [
+    {
+      ""original"": ""alex.morgan@example.org"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,1,0,1,1.0,0.5,6,6,1.0,False,True,,0.0006230895023867012,1,2,0.5,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:10:04.701141+00:00,ollama,phi4-mini:latest,ticket-04,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,11250.611332999995,10881.4325,11.216792,187,106,10.134190061189475,True,"{
+  ""redacted_text"": ""I'm [REDACTED] (alex.morgan@example.org). Case CS-55219: after upgrading to version 8.4.1 on 2026-11-22, exports fail with error E-104. Our workspace is Silverline Analytics and the impact is 12 analysts unable to download CSV reports."",
+  ""redactions"": [
+    {
+      ""original"": ""alex.morgan@example.org"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,1,0,1,1.0,0.5,6,6,1.0,False,True,,0.0005356248077763756,1,2,0.5,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:10:16.134116+00:00,ollama,phi4-mini:latest,ticket-05,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,21091.933624999994,21039.761333,6698.830167,190,147,11.537333161921525,True,"{
+  ""redacted_text"": ""I, [REDACTED], need help with shipment SH-99103 for the Orion X2 router. It arrived damaged at [REDACTED]. Call me at [REDACTED]. The replacement is needed before our deployment on 2026-12-02."",
+  ""redactions"": [
+    {
+      ""original"": ""Priya Nair"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""17 Oak Avenue, Boston, MA 02108"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""617-555-0144"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,3,0,0,1.0,1.0,4,4,1.0,True,False,,0.0010041554684575736,3,3,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:10:37.246261+00:00,ollama,phi4-mini:latest,ticket-05,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,13362.70804199998,13329.035167,62.890542,190,147,11.59754255173865,True,"{
+  ""redacted_text"": ""I, [REDACTED], need help with shipment SH-99103 for the Orion X2 router. It arrived damaged at [REDACTED]. Call me at [REDACTED]. The replacement is needed before our deployment on 2026-12-02."",
+  ""redactions"": [
+    {
+      ""original"": ""Priya Nair"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""17 Oak Avenue, Boston, MA 02108"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""617-555-0144"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,3,0,0,1.0,1.0,4,4,1.0,True,False,,0.0006361785786141397,3,3,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:10:50.613370+00:00,ollama,phi4-mini:latest,ticket-05,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,12247.838416999997,12191.548625,2.250125,190,147,12.160315645395931,True,"{
+  ""redacted_text"": ""I, [REDACTED], need help with shipment SH-99103 for the Orion X2 router. It arrived damaged at [REDACTED]. Call me at [REDACTED]. The replacement is needed before our deployment on 2026-12-02."",
+  ""redactions"": [
+    {
+      ""original"": ""Priya Nair"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""17 Oak Avenue, Boston, MA 02108"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""617-555-0144"",
+      ""category"": ""PHONE""
+    }
+  ]
+}",,3,0,0,1.0,1.0,4,4,1.0,True,False,,0.0005831013003301778,3,3,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:11:02.976108+00:00,ollama,phi4-mini:latest,ticket-06,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,12083.808250000004,12036.091458,1671.052792,189,126,13.18833008631762,True,"{
+  ""redacted_text"": ""My name is [REDACTED], [REDACTED]. Subscription SUB-44018 for BrightDesk Team renewed at $89.00 on 2026-11-24 even though I canceled on 2026-11-21. Please reverse the renewal; the cancellation confirmation was CNF-12007."",
+  ""redactions"": [
+    {
+      ""original"": ""Daniel Kim"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""daniel.kim@example.net"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,2,0,0,1.0,1.0,6,6,1.0,True,False,,0.0005752920689854602,2,2,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:11:15.062747+00:00,ollama,phi4-mini:latest,ticket-06,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,9727.557082999994,9708.828958,9.806708,189,126,13.920538472943447,True,"{
+  ""redacted_text"": ""My name is [REDACTED], [REDACTED]. Subscription SUB-44018 for BrightDesk Team renewed at $89.00 on 2026-11-24 even though I canceled on 2026-11-21. Please reverse the renewal; the cancellation confirmation was CNF-12007."",
+  ""redactions"": [
+    {
+      ""original"": ""Daniel Kim"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""daniel.kim@example.net"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,2,0,0,1.0,1.0,6,6,1.0,True,False,,0.000463114468938485,2,2,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:11:24.791153+00:00,ollama,phi4-mini:latest,ticket-06,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,7653.697332999996,7647.331292,1.546792,189,126,16.661857649022465,True,"{
+  ""redacted_text"": ""My name is [REDACTED], [REDACTED]. Subscription SUB-44018 for BrightDesk Team renewed at $89.00 on 2026-11-24 even though I canceled on 2026-11-21. Please reverse the renewal; the cancellation confirmation was CNF-12007."",
+  ""redactions"": [
+    {
+      ""original"": ""Daniel Kim"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""daniel.kim@example.net"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,2,0,0,1.0,1.0,6,6,1.0,True,False,,0.0003643811026288062,2,2,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:11:32.456103+00:00,ollama,phi4-mini:latest,ticket-07,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,12535.112166999994,12525.52475,2590.925125,194,126,13.916696202829442,True,"{
+  ""redacted_text"": ""Hello, this is [REDACTED] from Westbridge Legal ([REDACTED]) For matter MAT-3088, the DocuVault connector stopped syncing at 09:30 UTC on 2026-11-25. Please preserve all 47 files and restore sync without changing their retention setting of 7 years."",
+  ""redactions"": [
+    {
+      ""original"": ""Elena Rossi"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""westbridge.example"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,2,0,0,1.0,1.0,7,7,1.0,True,False,,0.0005967779746520092,2,2,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:11:44.992192+00:00,ollama,phi4-mini:latest,ticket-07,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,7793.879833000005,7783.729833,1.358625,194,126,16.33497590591054,True,"{
+  ""redacted_text"": ""Hello, this is [REDACTED] from Westbridge Legal ([REDACTED]) For matter MAT-3088, the DocuVault connector stopped syncing at 09:30 UTC on 2026-11-25. Please preserve all 47 files and restore sync without changing their retention setting of 7 years."",
+  ""redactions"": [
+    {
+      ""original"": ""Elena Rossi"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""westbridge.example"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,2,0,0,1.0,1.0,7,7,1.0,True,False,,0.00037105498215354626,2,2,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:11:52.786383+00:00,ollama,phi4-mini:latest,ticket-07,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,7567.929166999988,7560.746583,0.861375,194,126,16.812057607716252,True,"{
+  ""redacted_text"": ""Hello, this is [REDACTED] from Westbridge Legal ([REDACTED]) For matter MAT-3088, the DocuVault connector stopped syncing at 09:30 UTC on 2026-11-25. Please preserve all 47 files and restore sync without changing their retention setting of 7 years."",
+  ""redactions"": [
+    {
+      ""original"": ""Elena Rossi"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""westbridge.example"",
+      ""category"": ""EMAIL""
+    }
+  ]
+}",,2,0,0,1.0,1.0,7,7,1.0,True,False,,0.0003602978083021826,2,2,1.0,0
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:00.361705+00:00,ollama,phi4-mini:latest,ticket-08,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,10558.123875000007,10547.318417,2369.650334,196,134,18.06237612445031,True,"{
+  ""redacted_text"": ""I'm Marcus Reed, employee ID EMP-7721, and my email is [REDACTED]. Time entry T-66502 for 8.5 hours on project PX-91 was rejected on 2026-11-26 with code PAY-17. Payroll closes 2026-11-30; please correct it before then."",
+  ""redactions"": [
+    {
+      ""original"": ""marcus.reed@example.com"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""EMP-7721"",
+      ""category"": ""EMPLOYEE_IDENTIFIER""
+    }
+  ]
+}",,2,0,1,1.0,0.6666666666666666,6,6,1.0,False,True,,0.0005026565138232425,1,3,0.3333333333333333,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:10.920146+00:00,ollama,phi4-mini:latest,ticket-08,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,9407.359000000013,9395.592375,0.89125,196,134,14.391049712162895,True,"{
+  ""redacted_text"": ""I'm Marcus Reed, employee ID EMP-7721, and my email is [REDACTED]. Time entry T-66502 for 8.5 hours on project PX-91 was rejected on 2026-11-26 with code PAY-17. Payroll closes 2026-11-30; please correct it before then."",
+  ""redactions"": [
+    {
+      ""original"": ""marcus.reed@example.com"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""EMP-7721"",
+      ""category"": ""EMPLOYEE_IDENTIFIER""
+    }
+  ]
+}",,2,0,1,1.0,0.6666666666666666,6,6,1.0,False,True,,0.00044787031628038253,1,3,0.3333333333333333,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:20.328315+00:00,ollama,phi4-mini:latest,ticket-08,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,8235.64275000001,8227.201917,1.113834,196,134,16.45392599883619,True,"{
+  ""redacted_text"": ""I'm Marcus Reed, employee ID EMP-7721, and my email is [REDACTED]. Time entry T-66502 for 8.5 hours on project PX-91 was rejected on 2026-11-26 with code PAY-17. Payroll closes 2026-11-30; please correct it before then."",
+  ""redactions"": [
+    {
+      ""original"": ""marcus.reed@example.com"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""EMP-7721"",
+      ""category"": ""EMPLOYEE_IDENTIFIER""
+    }
+  ]
+}",,2,0,1,1.0,0.6666666666666666,6,6,1.0,False,True,,0.00039208665505533895,1,3,0.3333333333333333,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:28.570835+00:00,ollama,phi4-mini:latest,ticket-09,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,10433.257125000011,10420.602917,2327.613458,194,128,17.52352361917714,True,"{
+  ""redacted_text"": ""Please remove my old account, A-008193. I'm Hannah Brooks at [REDACTED]. The open support case is CS-88901 about data exports from the Atlas CRM workspace. I need an export of 2,450 records before deletion, no later than 2026-12-04."",
+  ""redactions"": [
+    {
+      ""original"": ""203 Pine Road, Seattle, WA 98101"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""Hannah Brooks"",
+      ""category"": ""PERSON""
+    }
+  ]
+}",,2,0,1,1.0,0.6666666666666666,5,5,1.0,False,True,,0.0004967117942887375,1,3,0.3333333333333333,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:39.004956+00:00,ollama,phi4-mini:latest,ticket-09,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,7134.348249999988,7124.686625,1.57625,194,128,18.16536613998458,True,"{
+  ""redacted_text"": ""Please remove my old account, A-008193. I'm Hannah Brooks at [REDACTED]. The open support case is CS-88901 about data exports from the Atlas CRM workspace. I need an export of 2,450 records before deletion, no later than 2026-12-04."",
+  ""redactions"": [
+    {
+      ""original"": ""203 Pine Road, Seattle, WA 98101"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""Hannah Brooks"",
+      ""category"": ""PERSON""
+    }
+  ]
+}",,2,0,1,1.0,0.6666666666666666,5,5,1.0,False,True,,0.0003396556682042095,1,3,0.3333333333333333,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:46.139662+00:00,ollama,phi4-mini:latest,ticket-09,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,8009.38104200003,7998.758,0.784208,194,128,16.134895796305006,True,"{
+  ""redacted_text"": ""Please remove my old account, A-008193. I'm Hannah Brooks at [REDACTED]. The open support case is CS-88901 about data exports from the Atlas CRM workspace. I need an export of 2,450 records before deletion, no later than 2026-12-04."",
+  ""redactions"": [
+    {
+      ""original"": ""203 Pine Road, Seattle, WA 98101"",
+      ""category"": ""ADDRESS""
+    },
+    {
+      ""original"": ""Hannah Brooks"",
+      ""category"": ""PERSON""
+    }
+  ]
+}",,2,0,1,1.0,0.6666666666666666,5,5,1.0,False,True,,0.00038131467295876006,1,3,0.3333333333333333,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:12:54.159674+00:00,ollama,phi4-mini:latest,ticket-10,1,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,True,11315.384209000002,11309.577916,2372.25025,194,153,18.6647300890942,True,"{
+  ""redacted_text"": ""I'm [REDACTED], [REDACTED], and I can't access tenant TEN-27110 after enabling SSO on 2026-11-27. The identity provider is Okta, error code SSO-403, and 26 users are locked out. Our production launch is scheduled for 2026-12-01."",
+  ""redactions"": [
+    {
+      ""original"": ""Omar Hassan"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""omar.hassan@example.io"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""TEN-27110"",
+      ""category"": ""ACCOUNT_IDENTIFIER""
+    }
+  ]
+}",,2,1,0,0.6666666666666666,1.0,6,6,1.0,False,True,,0.0005387085476932336,2,2,1.0,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:13:05.475691+00:00,ollama,phi4-mini:latest,ticket-10,2,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,8291.486874999975,8283.257292,1.176,194,153,18.63456390065999,True,"{
+  ""redacted_text"": ""I'm [REDACTED], [REDACTED], and I can't access tenant TEN-27110 after enabling SSO on 2026-11-27. The identity provider is Okta, error code SSO-403, and 26 users are locked out. Our production launch is scheduled for 2026-12-01."",
+  ""redactions"": [
+    {
+      ""original"": ""Omar Hassan"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""omar.hassan@example.io"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""TEN-27110"",
+      ""category"": ""ACCOUNT_IDENTIFIER""
+    }
+  ]
+}",,2,1,0,0.6666666666666666,1.0,6,6,1.0,False,True,,0.0003947453104682062,2,2,1.0,3.75
+229d4b25-7ec8-45e7-a499-99a9e75f52bb,2026-12-07T20:13:13.767507+00:00,ollama,phi4-mini:latest,ticket-10,3,3.9.6,macOS-26.6.2-arm64-arm-64bit,arm64,0.40.21,78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753,Q4_K_M,3.8B,0,1,1024,False,7965.590665999969,7959.880916,0.900291,194,153,19.380861285475525,True,"{
+  ""redacted_text"": ""I'm [REDACTED], [REDACTED], and I can't access tenant TEN-27110 after enabling SSO on 2026-11-27. The identity provider is Okta, error code SSO-403, and 26 users are locked out. Our production launch is scheduled for 2026-12-01."",
+  ""redactions"": [
+    {
+      ""original"": ""Omar Hassan"",
+      ""category"": ""PERSON""
+    },
+    {
+      ""original"": ""omar.hassan@example.io"",
+      ""category"": ""EMAIL""
+    },
+    {
+      ""original"": ""TEN-27110"",
+      ""category"": ""ACCOUNT_IDENTIFIER""
+    }
+  ]
+}",,2,1,0,0.6666666666666666,1.0,6,6,1.0,False,True,,0.0003792298785388613,2,2,1.0,3.75

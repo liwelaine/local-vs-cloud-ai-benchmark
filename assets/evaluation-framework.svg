@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="410" viewBox="0 0 1440 410" role="img" aria-labelledby="title desc">
+<title id="title">AI evaluation framework</title>
+<desc id="desc">A five-stage pipeline from synthetic support tickets to business insights.</desc>
+<rect x="0" y="0" width="1440" height="410" rx="0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="1"/>
+<text x="72" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#14243B" text-anchor="start">A controlled evaluation pipeline</text>
+<text x="72" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#65758B" text-anchor="start">Same synthetic inputs and task prompt; quality, speed, and cost are assessed separately.</text>
+<rect x="72" y="174" width="218" height="150" rx="18" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<text x="94" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#3268D8" text-anchor="start">01</text>
+<text x="94" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#14243B" text-anchor="start">Synthetic</text>
+<text x="94" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#65758B" text-anchor="start">support tickets</text>
+<path d="M292 249 L339 249" fill="none" stroke="#3268D8" stroke-width="3"/>
+<path d="M330 242 L339 249 L330 256" fill="none" stroke="#3268D8" stroke-width="3"/>
+<rect x="354" y="174" width="218" height="150" rx="18" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<text x="376" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#3268D8" text-anchor="start">02</text>
+<text x="376" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#14243B" text-anchor="start">Model</text>
+<text x="376" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#65758B" text-anchor="start">inference</text>
+<path d="M574 249 L621 249" fill="none" stroke="#3268D8" stroke-width="3"/>
+<path d="M612 242 L621 249 L612 256" fill="none" stroke="#3268D8" stroke-width="3"/>
+<rect x="636" y="174" width="218" height="150" rx="18" fill="#EDF1F7" stroke="#EDF1F7" stroke-width="1"/>
+<text x="658" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#14243B" text-anchor="start">03</text>
+<text x="658" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#14243B" text-anchor="start">Evaluation</text>
+<text x="658" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#65758B" text-anchor="start">framework</text>
+<path d="M856 249 L903 249" fill="none" stroke="#3268D8" stroke-width="3"/>
+<path d="M894 242 L903 249 L894 256" fill="none" stroke="#3268D8" stroke-width="3"/>
+<rect x="918" y="174" width="218" height="150" rx="18" fill="#EAF6EF" stroke="#EAF6EF" stroke-width="1"/>
+<text x="940" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#18794E" text-anchor="start">04</text>
+<text x="940" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#14243B" text-anchor="start">Quality · speed</text>
+<text x="940" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#65758B" text-anchor="start">· economics</text>
+<path d="M1138 249 L1185 249" fill="none" stroke="#3268D8" stroke-width="3"/>
+<path d="M1176 242 L1185 249 L1176 256" fill="none" stroke="#3268D8" stroke-width="3"/>
+<rect x="1200" y="174" width="218" height="150" rx="18" fill="#FFF3DF" stroke="#FFF3DF" stroke-width="1"/>
+<text x="1222" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#A85C00" text-anchor="start">05</text>
+<text x="1222" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#14243B" text-anchor="start">Business</text>
+<text x="1222" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#65758B" text-anchor="start">insights</text>
+<text x="72" y="372" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Inputs and criteria are versioned; outputs retain per-attempt raw text, usage, timing, and scores.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="650" viewBox="0 0 1440 650" role="img" aria-labelledby="title desc">
+<title id="title">Local model inference performance</title>
+<desc id="desc">Measured cold and warm end-to-end latency and local generation throughput.</desc>
+<rect x="0" y="0" width="1440" height="650" rx="0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="1"/>
+<text x="76" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#14243B" text-anchor="start">Local inference performance</text>
+<text x="76" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#65758B" text-anchor="start">Measured on one Apple M3 host; cold = first repetition per ticket after unload.</text>
+<rect x="76" y="150" width="880" height="430" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<text x="112" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#14243B" text-anchor="start">End-to-end latency</text>
+<text x="112" y="230" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Mean seconds per request</text>
+<path d="M200 520 L850 520" fill="none" stroke="#DCE4EF" stroke-width="2"/>
+<rect x="350" y="519.77" width="128" height="0.22999999999999998" rx="12" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
+<text x="414" y="501.77" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3268D8" text-anchor="middle">12.27s</text>
+<text x="414" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#26374D" text-anchor="middle">Cold start</text>
+<rect x="640" y="519.8361241526053" width="128" height="0.16387584739465938" rx="12" fill="#18794E" stroke="#18794E" stroke-width="1"/>
+<text x="704" y="501.8361241526053" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#18794E" text-anchor="middle">8.74s</text>
+<text x="704" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#26374D" text-anchor="middle">Warm inference</text>
+<rect x="994" y="150" width="370" height="430" rx="18" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="1"/>
+<text x="1032" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#65758B" text-anchor="start">Generation throughput</text>
+<text x="1032" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="52" font-weight="700" fill="#3268D8" text-anchor="start">16.8</text>
+<text x="1032" y="318" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#14243B" text-anchor="start">tokens / second</text>
+<path d="M1032 352 L1326 352" fill="none" stroke="#CBD8EE" stroke-width="2"/>
+<text x="1032" y="396" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#14243B" text-anchor="start">10 cold observations</text>
+<text x="1032" y="427" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#14243B" text-anchor="start">20 warm observations</text>
+<text x="1032" y="485" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Network not included</text>
+<text x="76" y="620" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#65758B" text-anchor="start">Local request timing is measured; throughput is based on Ollama&#x27;s generation timing.</text>
+</svg>

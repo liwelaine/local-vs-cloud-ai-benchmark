@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" role="img" aria-labelledby="title desc">
+<title id="title">Phase 1 executive dashboard</title>
+<desc id="desc">Thirty local model evaluations, 100 percent request reliability, 30 percent task success, and estimated local inference cost.</desc>
+<rect x="0" y="0" width="1440" height="780" rx="0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="1"/>
+<text x="76" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3268D8" text-anchor="start">LOCAL VS. CLOUD AI</text>
+<text x="76" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#14243B" text-anchor="start">Phase 1 | On-device evaluation</text>
+<text x="76" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#65758B" text-anchor="start">phi4-mini on Apple M3 · Synthetic support tickets · Cloud phase pending</text>
+<rect x="1160" y="64" width="206" height="44" rx="22" fill="#EAF6EF" stroke="#EAF6EF" stroke-width="1"/>
+<text x="1263" y="92" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#18794E" text-anchor="middle">PHASE 1 COMPLETE</text>
+<rect x="76" y="230" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<rect x="100" y="256" width="7" height="138" rx="3" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
+<text x="130" y="288" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#65758B" text-anchor="start">Evaluations</text>
+<text x="130" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#3268D8" text-anchor="start">30</text>
+<text x="130" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">10 tickets × 3 repetitions</text>
+<rect x="720" y="230" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<rect x="744" y="256" width="7" height="138" rx="3" fill="#18794E" stroke="#18794E" stroke-width="1"/>
+<text x="774" y="288" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#65758B" text-anchor="start">Execution reliability</text>
+<text x="774" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#18794E" text-anchor="start">100%</text>
+<text x="774" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">30 / 30 requests completed</text>
+<rect x="76" y="456" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<rect x="100" y="482" width="7" height="138" rx="3" fill="#A85C00" stroke="#A85C00" stroke-width="1"/>
+<text x="130" y="514" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#65758B" text-anchor="start">Business task success</text>
+<text x="130" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#A85C00" text-anchor="start">30%</text>
+<text x="130" y="614" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">9 / 30 met every success criterion</text>
+<rect x="720" y="456" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1"/>
+<rect x="744" y="482" width="7" height="138" rx="3" fill="#3268D8" stroke="#3268D8" stroke-width="1"/>
+<text x="774" y="514" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#65758B" text-anchor="start">Inference cost / success</text>
+<text x="774" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#3268D8" text-anchor="start">$0.00157</text>
+<text x="774" y="614" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">Estimated from hardware + electricity assumptions</text>
+<path d="M76 690 L1364 690" fill="none" stroke="#DCE4EF" stroke-width="2"/>
+<text x="76" y="728" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#26374D" text-anchor="start">Measured: execution, task success, latency, throughput, and review flags.</text>
+<text x="76" y="755" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#65758B" text-anchor="start">Estimated: local inference cost. Human-review dollars are illustrative; no cloud calls were made.</text>
+</svg>
